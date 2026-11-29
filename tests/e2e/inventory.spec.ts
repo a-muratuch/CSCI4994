@@ -158,8 +158,9 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
   await page.goto(`/admin/requests/${requestId}/estimate`);
   // Right after a full page load, React can briefly keep a hidden server copy
   // of the streamed page outside <main> until it reveals the section, so
-  // text and label lookups stay inside the page content.
-  const miles = page.getByRole("main").getByLabel("One-way distance (miles)");
+  // every text and label lookup on this page stays inside the page content.
+  const main = page.getByRole("main");
+  const miles = main.getByLabel("One-way distance (miles)");
   await expect(miles).toBeEnabled();
   // Oxford 38655 → Tupelo 38801 is roughly 45–60 road miles.
   const estimated = Number(await miles.inputValue());
@@ -169,7 +170,7 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
   // Work 80 / (40 × 2) = 1 h + 50 / 35 ≈ 1.43 h → 2.5 h billed.
   await miles.fill("50");
   await expect(
-    page.getByText(/Local Truck \(800 cu ft\) is the smallest truck/),
+    main.getByText(/Local Truck \(800 cu ft\) is the smallest truck/),
   ).toBeVisible();
   await expect(
     page.getByRole("row", { name: /Suggested total/ }),
@@ -177,19 +178,19 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
   await page
     .getByRole("button", { name: "Use suggested lines", exact: true })
     .click();
-  await expect(page.getByLabel("Line 1 description")).toHaveValue(
+  await expect(main.getByLabel("Line 1 description")).toHaveValue(
     "Moving crew: 2 movers × 2.5 h at $45/h",
   );
-  await expect(page.getByLabel("Line 1 amount ($)")).toHaveValue("225.00");
-  await expect(page.getByLabel("Line 2 description")).toHaveValue(
+  await expect(main.getByLabel("Line 1 amount ($)")).toHaveValue("225.00");
+  await expect(main.getByLabel("Line 2 description")).toHaveValue(
     "Truck: Local Truck",
   );
-  await expect(page.getByLabel("Line 3 description")).toHaveValue(
+  await expect(main.getByLabel("Line 3 description")).toHaveValue(
     "Mileage: 50 mi at $2/mi",
   );
-  await expect(page.getByLabel("Line 3 amount ($)")).toHaveValue("100.00");
-  await page.getByLabel("Inclusions").fill("Crew of two and one truck");
-  await page.getByLabel("Exclusions").fill("Packing supplies");
+  await expect(main.getByLabel("Line 3 amount ($)")).toHaveValue("100.00");
+  await main.getByLabel("Inclusions").fill("Crew of two and one truck");
+  await main.getByLabel("Exclusions").fill("Packing supplies");
   await page
     .getByRole("button", { name: "Save draft & review", exact: true })
     .click();
