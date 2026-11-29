@@ -1,7 +1,3 @@
--- Phase 7B: scheduling suggestions with travel-time checks. Additive only and
--- depends on Phase 7A (inventory_estimates). Apply to the hosted project only
--- after owner approval. save_job is unchanged; travel time is checked by the
--- application because ZIP distances come from the application's ZIP data.
 begin;
 
 -- Minutes a crew needs between jobs besides driving (paperwork, break, fuel).

@@ -7,7 +7,6 @@ import type { EstimateDefaults } from "./validation";
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42P01", "42703"].includes(code ?? "");
 
-// Hidden until the owner applies the Phase 8B migration.
 export const estimateDefaultsReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("estimate_default_capabilities");
@@ -16,7 +15,6 @@ export const estimateDefaultsReady = cache(async () => {
   return !error && data === 10;
 });
 
-// Declining with a reason, hidden until the Phase 8C migration is applied.
 export const estimateChangesReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("estimate_change_capabilities");
@@ -25,7 +23,6 @@ export const estimateChangesReady = cache(async () => {
   return !error && data === 11;
 });
 
-// Proposed appointments and booking on acceptance (Phase 8E).
 export const bookingReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("booking_capabilities");

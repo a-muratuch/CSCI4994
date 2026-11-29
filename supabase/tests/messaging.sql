@@ -94,7 +94,6 @@ begin
   if not exists(select 1 from public.messages where conversation_id=conversation.id) then raise exception 'New worker history';end if;checks:=checks+1;
   job:=public.advance_job(job.id,'scheduled',job.revision);
   perform public.send_message(conversation.id,'In progress',gen_random_uuid());checks:=checks+1;
-  -- Phase 8G: completion needs a delivery photo.
   perform public.add_move_photo(job.request_id,job.id,'delivery','image/png',1000);
   job:=public.advance_job(job.id,'in-progress',job.revision);
   if not exists(select 1 from public.messages where conversation_id=conversation.id) then raise exception 'Final worker lost history';end if;checks:=checks+1;

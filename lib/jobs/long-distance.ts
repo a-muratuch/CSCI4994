@@ -1,7 +1,3 @@
-// Plans how long a move takes, including long-distance moves that need several
-// days and the crew driving the truck back (Phase 9). Pure, so it is unit
-// tested without a database. Dates are "YYYY-MM-DD", times "HH:MM" (Central).
-
 /** Owner decision (Nov 24, 2026): at most 10 working and driving hours a day. */
 export const dailyHours = 10;
 /** Later days start at this time; no day runs past dayEnd. */
@@ -48,20 +44,19 @@ export function planTrip(input: {
   const drive = Math.max(0, Math.round(input.driveMinutes ?? 0));
   const work = Math.max(0, Math.round(input.workMinutes));
   const startMinutes = toMinutes(input.start);
-  // Local: the whole job, rounded up to the half hour, fits one working day
-  // (at most 10 hours and finished by 8 PM).
-  const localLength = Math.max(
-    input.minimumMinutes,
-    Math.ceil((work + drive) / 30) * 30,
-  );
-  if (
-    localLength <= dailyHours * 60 &&
-    startMinutes + localLength <= toMinutes(dayEnd)
-  )
+  // Local: the actual work, rounded up to the half hour, fits one working day
+  // (at most 10 hours and finished by 8 PM). The billed minimum lengthens the
+  // interval only up to that limit; it never makes a short move multi-day.
+  const actualLength = Math.ceil((work + drive) / 30) * 30;
+  const dayLimit = Math.min(dailyHours * 60, toMinutes(dayEnd) - startMinutes);
+  if (dayLimit > 0 && actualLength <= dayLimit)
     return {
       longDistance: false,
       endDate: input.date,
-      endTime: toTime(startMinutes + localLength),
+      endTime: toTime(
+        startMinutes +
+          Math.min(Math.max(input.minimumMinutes, actualLength), dayLimit),
+      ),
       returnDate: null,
       outboundDays: 1,
       returnDays: 0,

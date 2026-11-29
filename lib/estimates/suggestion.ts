@@ -150,8 +150,6 @@ export function suggestEstimate(input: {
       (billedHours === settings.minimumHours ? " (minimum)." : "."),
   );
 
-  // Long-distance (Phase 9): more than one day's driving each way. The crew
-  // drives the truck back, which the owner chose not to charge.
   const oneWayHours = miles === null ? 0 : miles / settings.travelMph;
   if (oneWayHours > longDistanceDailyHours)
     reasons.push(

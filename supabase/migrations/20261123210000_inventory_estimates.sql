@@ -1,5 +1,3 @@
--- Phase 7A: inventory-based estimate suggestions. Additive only.
--- Apply to the hosted project only after owner approval.
 -- Catalog sizes are generic industry-style approximations, not a quote.
 begin;
 

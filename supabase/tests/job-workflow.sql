@@ -150,7 +150,6 @@ begin
   begin perform public.save_job(estimate_ids[1],test_date,'09:00','11:00','09:00','10:00',array[w1,w3],truck1,job1,4); raise exception 'Unexpected success: In-progress schedule edit denied'; exception when sqlstate '22023' then checks:=array_append(checks,'In-progress schedule edit denied'); end;
   perform set_config('request.jwt.claims',json_build_object('sub',w3,'role','authenticated')::text,true);
   begin perform public.advance_job(job1,'scheduled',3); raise exception 'Unexpected success: Coworker stale progress rejected'; exception when sqlstate '40001' then checks:=array_append(checks,'Coworker stale progress rejected'); end;
-  -- Phase 8G: completion needs a delivery photo.
   perform public.add_move_photo((select request_id from public.jobs where id=job1),job1,'delivery','image/png',1000);
   select * into result from public.advance_job(job1,'in-progress',4);
   if not (result.status='completed' and result.revision=5) then raise exception 'Failed: Assigned coworker completes job'; end if; checks:=array_append(checks,'Assigned coworker completes job');

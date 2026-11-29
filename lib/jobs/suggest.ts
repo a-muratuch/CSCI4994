@@ -19,15 +19,12 @@ export type ScheduleOptions = {
   volume: number;
   /** Suggested crew size (from the inventory suggestion; 2 otherwise). */
   crewTarget: number;
-  /** Expected job length in minutes (Phase 8D); four hours when absent. */
   jobMinutes?: number;
-  /** Phase 9 trip planning inputs (see lib/jobs/long-distance.ts). */
   trip?: {
     workMinutes: number;
     driveMinutes: number | null;
     minimumMinutes: number;
   };
-  /** Phase 9: other jobs occupying a day of the span (multi-day moves). */
   away?: {
     id: string;
     from: string;
@@ -44,7 +41,6 @@ export type ScheduleOptions = {
     availableEnd: string | null;
     weekMinutes: number;
     fourWeekMinutes: number;
-    /** Phase 9: available on every later day of a multi-day span. */
     availableEveryDay?: boolean;
     /** Readable later trip days without availability (added by the form). */
     missingDays?: string[];

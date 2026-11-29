@@ -1,6 +1,3 @@
--- Phase 8G: "On the way" and "Arrived" steps, a delivery photo before
--- completion (administrators may waive it) and customer/admin notifications.
--- Additive for data; apply to the hosted project only after owner approval.
 -- Job statuses are unchanged: "Arrived" is the existing start of the job.
 begin;
 
@@ -142,7 +139,6 @@ revoke all on function rebel_move_private.notify_delivery_photo() from public,an
 create trigger notification_delivery_photo after insert on public.move_photos
   for each row execute function rebel_move_private.notify_delivery_photo();
 
--- Same snapshot as Phase 8C plus the three crew-progress titles.
 create or replace function public.notification_snapshot(p_unread boolean default false,p_page integer default 1) returns jsonb
 language plpgsql stable security invoker set search_path='' as $$
 declare result jsonb;actor_role text;

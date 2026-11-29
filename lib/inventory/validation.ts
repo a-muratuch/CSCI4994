@@ -55,7 +55,6 @@ export type PricingInput = {
   perMileCents: number;
   travelMph: number;
   roadFactor: number;
-  /** Null when the form has no turnaround field (before Phase 7B). */
   turnaroundMinutes: number | null;
 };
 

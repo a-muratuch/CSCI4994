@@ -1,6 +1,3 @@
--- Phase 8C: customers decline with a reason (or ask for changes) and
--- administrators are notified. Additive only; apply to the hosted project
--- only after owner approval. The two-argument decide_estimate keeps working.
 begin;
 
 alter table public.estimates

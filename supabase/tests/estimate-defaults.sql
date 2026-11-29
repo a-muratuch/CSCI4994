@@ -1,4 +1,3 @@
--- Phase 8B standard estimate text: administrators only, same limits as estimates.
 -- Fictional temporary accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;

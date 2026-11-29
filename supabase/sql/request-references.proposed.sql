@@ -1,6 +1,4 @@
--- LOCAL MIGRATION PROPOSAL ONLY: do not run against hosted Supabase without owner approval.
 -- Requires the existing move_requests foundation. This is not a complete local baseline.
--- CLI migration registration and baseline reconciliation are deferred to Phase 3.
 begin;
 
 alter table public.move_requests

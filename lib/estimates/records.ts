@@ -1,5 +1,6 @@
 import type { EstimateView } from "../domain";
 import { isUuid } from "../ids.ts";
+import { proposalExpired } from "../domain/estimates.ts";
 
 export function estimateRecord(value: unknown): EstimateView | null {
   if (!value || typeof value !== "object") return null;
@@ -43,6 +44,16 @@ export function estimateRecord(value: unknown): EstimateView | null {
     row.total_cents !== lines.reduce((sum, line) => sum + line.amountCents, 0)
   )
     return null;
+  const proposal =
+    typeof row.proposed_date === "string" &&
+    typeof row.proposed_arrival_start === "string" &&
+    typeof row.proposed_arrival_end === "string"
+      ? {
+          date: row.proposed_date,
+          arrivalStart: row.proposed_arrival_start.slice(0, 5),
+          arrivalEnd: row.proposed_arrival_end.slice(0, 5),
+        }
+      : null;
   return {
     id: row.id,
     requestId: row.request_id,
@@ -58,15 +69,9 @@ export function estimateRecord(value: unknown): EstimateView | null {
     declineReason:
       typeof row.decline_reason === "string" ? row.decline_reason : null,
     declineNote: typeof row.decline_note === "string" ? row.decline_note : null,
-    proposal:
-      typeof row.proposed_date === "string" &&
-      typeof row.proposed_arrival_start === "string" &&
-      typeof row.proposed_arrival_end === "string"
-        ? {
-            date: row.proposed_date,
-            arrivalStart: row.proposed_arrival_start.slice(0, 5),
-            arrivalEnd: row.proposed_arrival_end.slice(0, 5),
-          }
-        : null,
+    // A proposal whose arrival window has ended can no longer be booked, so
+    // it is not offered; acceptance then only saves the decision.
+    proposal: proposal && !proposalExpired(proposal) ? proposal : null,
+    proposalExpired: !!proposal && proposalExpired(proposal),
   };
 }

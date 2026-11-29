@@ -197,7 +197,6 @@ function itemHref(item: QueueItem) {
   return `/admin/estimates/${item.estimateId}`;
 }
 
-/** One list of moves waiting on someone, most urgent first (Phase 8F). */
 function NeedsAction({ items }: { items: QueueItem[] }) {
   const summary = queueSummary(items);
   return (

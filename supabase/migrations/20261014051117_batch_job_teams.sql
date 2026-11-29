@@ -1,4 +1,3 @@
--- Local proposal. Apply to the hosted project only with owner approval.
 begin;
 
 create function rebel_move_private.get_job_teams(p_job_ids uuid[])

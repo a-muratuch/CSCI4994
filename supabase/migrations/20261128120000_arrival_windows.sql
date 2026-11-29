@@ -1,5 +1,3 @@
--- Phase 8D: the customer's preferred arrival window on a move request.
--- Additive only; apply to the hosted project only after owner approval.
 -- A preference, not a booking: administrators still confirm the schedule.
 begin;
 

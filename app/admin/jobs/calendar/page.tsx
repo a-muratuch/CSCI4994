@@ -370,10 +370,6 @@ export default async function Page({
   );
 }
 
-/**
- * Accepted moves without a job (Phase 8F), so they can be planned while
- * looking at the week. Scheduling still happens on the checked schedule form.
- */
 function ToSchedule({
   items,
   week,

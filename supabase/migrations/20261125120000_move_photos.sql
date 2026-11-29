@@ -1,5 +1,3 @@
--- Phase 7C: move photos in a private Storage bucket. Additive only.
--- Apply to the hosted project only after owner approval.
 -- Rows in public.move_photos are the authority: every Storage read, upload
 -- and delete is allowed only when the matching row passes the same checks.
 begin;

@@ -8,7 +8,6 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { waiveDeliveryPhoto } from "@/lib/jobs/actions";
 import { heroActionClass } from "@/components/hero-panel";
 
-/** Phase 8G: completion needs a delivery photo unless an administrator waives it. */
 export function PhotoWaiver({
   jobId,
   waived,

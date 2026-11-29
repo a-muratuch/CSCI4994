@@ -44,7 +44,6 @@ returns table(id uuid,entity text,record_id uuid,action text,actor text,occurred
 language sql stable security invoker set search_path='' as $$ select * from rebel_move_private.admin_activity(p_kind,p_action,p_page); $$;
 revoke all on function public.admin_records(text,text,text,text,integer),rebel_move_private.admin_records(text,text,text,text,integer),public.admin_activity(text,text,integer),rebel_move_private.admin_activity(text,text,integer) from public,anon,authenticated;
 grant execute on function public.admin_records(text,text,text,text,integer),rebel_move_private.admin_records(text,text,text,text,integer),public.admin_activity(text,text,integer),rebel_move_private.admin_activity(text,text,integer) to authenticated;
--- Enable the UI only after every Phase 4 function has been installed.
 create function public.workflow_capabilities() returns integer language sql stable security invoker set search_path='' as $$ select 4; $$;
 revoke all on function public.workflow_capabilities() from public,anon;
 grant execute on function public.workflow_capabilities() to authenticated;

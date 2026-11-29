@@ -14,7 +14,6 @@ export type TruckReservation = {
   date: string;
   start: string;
   end: string;
-  /** Phase 9: long-distance trips keep the truck until this day. */
   returnDate?: string | null;
 };
 export function TruckAvailability({
@@ -38,7 +37,7 @@ export function TruckAvailability({
         is based on saved assignments loaded with this page; refresh for the
         latest records. This does not reserve a truck.
       </p>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
           {
             id: "truck-date",
@@ -66,7 +65,7 @@ export function TruckAvailability({
             <Label htmlFor={f.id}>{f.label}</Label>
             <Input
               id={f.id}
-              className="min-h-11"
+              className="block box-border max-w-full appearance-none"
               type={f.type}
               value={f.value}
               onChange={(e) => f.set(e.target.value)}
@@ -90,7 +89,6 @@ export function TruckAvailability({
             const conflicts = reservations.filter(
               (job) =>
                 job.truckId === t.id &&
-                // Long-distance trips (Phase 9) block whole days.
                 (job.returnDate
                   ? job.date <= date && job.returnDate >= date
                   : job.date === date &&

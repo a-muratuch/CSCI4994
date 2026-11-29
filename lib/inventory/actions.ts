@@ -84,7 +84,6 @@ export async function savePricing(value: unknown): Promise<Result> {
       p_travel_mph: input.travelMph,
       p_road_factor: input.roadFactor,
     };
-    // The turnaround argument exists only after the Phase 7B migration.
     const scheduling = await schedulingReady();
     if (scheduling && input.turnaroundMinutes === null)
       return { ok: false, message: "Enter the turnaround minutes." };

@@ -1,4 +1,3 @@
-// Phase 7C photo rules shared by the upload route and the photo panel.
 // The database repeats every limit; these checks give early, clear messages.
 
 export const photoStages = ["request", "pickup", "delivery"] as const;

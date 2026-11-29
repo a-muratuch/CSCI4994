@@ -1,4 +1,3 @@
--- Phase 9A: long-distance jobs occupy their crew and truck until the return day.
 -- Fictional temporary accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;

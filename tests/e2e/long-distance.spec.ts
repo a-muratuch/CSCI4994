@@ -116,7 +116,6 @@ update public.estimates set status='accepted',published_at=now(),decided_at=now(
   ).trim();
   expect(saved).toBe(`${delivery}|${back}`);
 
-  // Phase 9B: the job page, the calendar and the customer show the trip.
   await expect(
     // "Scheduled work" is now the label above this value.
     page.getByText(/^Long-distance: starts /),

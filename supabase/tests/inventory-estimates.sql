@@ -1,5 +1,3 @@
--- Phase 7A inventory, pricing and capacity access rules. Fictional temporary
--- accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;

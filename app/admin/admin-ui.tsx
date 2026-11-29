@@ -113,7 +113,10 @@ export function EstimateSummary({ estimate }: { estimate: Estimate }) {
         </p>
       </div>
       <p className="text-sm text-muted-foreground">
-        No payment is collected. Acceptance does not confirm a moving date.
+        No payment is collected.{" "}
+        {estimate.proposal
+          ? "Acceptance books the proposed appointment if the crew and truck are still free."
+          : "Acceptance does not confirm a moving date."}
       </p>
     </Panel>
   );

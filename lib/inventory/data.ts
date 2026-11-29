@@ -23,7 +23,6 @@ const room = (value: string): InventoryRoom =>
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42P01", "42703"].includes(code ?? "");
 
-// Hide inventory controls until the owner applies the Phase 7A migration.
 export const inventoryReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("inventory_capabilities");
@@ -98,7 +97,6 @@ export async function loadPricing(): Promise<PricingSettings | null> {
     perMileCents: data.per_mile_cents,
     travelMph: data.travel_mph,
     roadFactor: Number(data.road_factor),
-    // Present only after the Phase 7B migration.
     turnaroundMinutes:
       "turnaround_minutes" in data ? data.turnaround_minutes : null,
   };

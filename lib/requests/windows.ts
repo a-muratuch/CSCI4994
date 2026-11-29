@@ -1,5 +1,3 @@
-// Arrival windows a customer may prefer (Phase 8D). Keys match the database
-// check on move_requests.preferred_window. Times are Central Time.
 export const arrivalWindows = [
   {
     key: "morning",

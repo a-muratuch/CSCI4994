@@ -13,7 +13,6 @@ type Client = Awaited<ReturnType<typeof serverSupabase>>;
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42703"].includes(code ?? "");
 
-/** Hide scheduling suggestions until the owner applies the Phase 7B migration. */
 export const schedulingReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("scheduling_capabilities");
@@ -71,7 +70,6 @@ type Raw = {
   destinationPlace: string | null;
   volume: number;
   jobs: RawJob[];
-  /** Present after the Phase 9 migration. */
   away?: ScheduleOptions["away"];
   workers: ScheduleOptions["workers"];
   trucks: ScheduleOptions["trucks"];
@@ -87,7 +85,6 @@ export async function loadScheduleOptions(
   estimateId: string,
   date: string,
   jobId: string | null,
-  /** Phase 9: last day of a multi-day span (the return day). */
   until: string | null = null,
 ): Promise<
   | { state: "ready"; options: ScheduleOptions }
@@ -107,7 +104,6 @@ export async function loadScheduleOptions(
       p_date: date,
       // Null includes every job; generated types omit nullable arguments.
       p_job_id: jobId as string,
-      // Only sent for multi-day spans, so the call also works before Phase 9.
       ...(until && until > date ? { p_until: until } : {}),
     }),
     travelHelper(client),
@@ -126,7 +122,6 @@ export async function loadScheduleOptions(
       destinationPlace: raw.destinationPlace,
       volume: Math.round(volume * 10) / 10,
       crewTarget,
-      // Undefined before the Phase 9 migration: multi-day moves stay hidden.
       away: raw.away,
       trip:
         travel.cubicFeetPerWorkerHour > 0

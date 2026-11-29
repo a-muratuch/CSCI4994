@@ -47,16 +47,11 @@ export function JobForm({
   proposal,
 }: {
   showBookings?: boolean;
-  /**
-   * Proposal mode (Phase 8E): propose a time on a draft estimate instead of
-   * saving a job. `saved` is the current proposal, if any.
-   */
   proposal?: { saved: ScheduleInput | null };
   estimateId: string;
   job?: Job;
   data: Pick<JobWorkspace, "workers" | "trucks" | "assignments"> & {
     requestedDate: string;
-    /** The customer's preferred arrival window key (Phase 8D), if any. */
     preferredWindow?: string | null;
   };
 }) {
@@ -80,8 +75,14 @@ export function JobForm({
         : {}),
     },
   );
-  // Phase 9: a long-distance job has a later delivery day and a return day.
   const multiDay = Boolean(draft.returnDate);
+  // The latest draft and fill request, so a slow suggestion never overwrites
+  // edits made while it loaded.
+  const latestDraft = useRef(draft);
+  const fillRun = useRef(0);
+  useEffect(() => {
+    latestDraft.current = draft;
+  }, [draft]);
   const [proposalMessage, setProposalMessage] = useState("");
   const [reserved, setReserved] = useState<
     (Awaited<ReturnType<typeof bookings>> & { date: string }) | null
@@ -96,7 +97,6 @@ export function JobForm({
       active = false;
     };
   }, [draft.date, showBookings]);
-  // Day context for suggestions and travel checks (absent before Phase 7B).
   const [day, setDay] = useState<
     | (Awaited<ReturnType<typeof scheduleOptions>> & {
         date: string;
@@ -241,21 +241,16 @@ export function JobForm({
       : first;
   }
   const [filled, setFilled] = useState("");
-  /**
-   * One click: work start and arrival window from the customer's preference
-   * (8:00 with a one-hour window otherwise), the end from the planned trip
-   * (Phase 9: several days for long-distance moves, including the drive back),
-   * and the suggested crew and truck for that span.
-   */
   async function fillFromRequest() {
     if (!options) return;
+    const run = ++fillRun.current;
+    const before = draft;
     const preferred = arrivalWindow(state.preferredWindow);
     const start = preferred?.start ?? "08:00";
     const plan = options.trip
       ? planTrip({ date: draft.date, start, ...options.trip })
       : null;
     const end = plan?.endTime ?? addMinutes(start, options.jobMinutes ?? 240);
-    // Before the Phase 9 migration, long-distance moves are scheduled by hand.
     if (plan?.longDistance && options.away === undefined) {
       setFilled(
         "This move does not fit one working day, and multi-day scheduling is not enabled yet. Set the times by hand.",
@@ -263,12 +258,14 @@ export function JobForm({
       return;
     }
     const longDistance = plan?.longDistance ?? false;
+    // The arrival window must end by the work end when delivery is on day one.
+    const sameDay = !longDistance || plan!.endDate === draft.date;
     const arrival = preferred
       ? {
           arrivalStart: preferred.start,
-          arrivalEnd: longDistance || preferred.end < end ? preferred.end : end,
+          arrivalEnd: !sameDay || preferred.end < end ? preferred.end : end,
         }
-      : defaultArrival(start, longDistance ? "" : end);
+      : defaultArrival(start, sameDay ? end : "");
     // Suggest for the whole span, so crews away on other trips are left out.
     const spanOptions = longDistance
       ? await scheduleOptions(
@@ -284,6 +281,13 @@ export function JobForm({
           )
           .catch(() => null)
       : options;
+    if (run !== fillRun.current || latestDraft.current !== before) {
+      if (run === fillRun.current)
+        setFilled(
+          "The form changed while the suggestion loaded, so nothing was filled in. Fill in from the request again.",
+        );
+      return;
+    }
     const team = spanOptions
       ? suggestTeam(spanOptions, start, end, longDistance)
       : null;

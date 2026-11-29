@@ -47,7 +47,6 @@ begin
   job:=public.advance_job(job.id,'scheduled',initial_version);
   if job.status<>'in-progress' then raise exception 'Start failed'; end if; checks:=checks+1;
   begin perform public.advance_job(job.id,'scheduled',initial_version);raise exception 'Repeated start allowed';exception when serialization_failure then checks:=checks+1;end;
-  -- Phase 8G: completion needs a delivery photo.
   perform public.add_move_photo(job.request_id,job.id,'delivery','image/png',1000);
   job:=public.advance_job(job.id,'in-progress',job.revision);
   if job.status<>'completed' or job.scheduled_date<>test_date or job.start_time<>'09:00'::time or job.end_time<>'12:00'::time or job.truck_id<>truck_id then raise exception 'Completion changed schedule'; end if; checks:=checks+1;

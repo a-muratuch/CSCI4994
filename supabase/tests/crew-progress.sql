@@ -1,5 +1,3 @@
--- Phase 8G: on the way, arrived, delivery photo before completion, the
--- administrator waiver and progress notifications.
 -- Fictional temporary accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;

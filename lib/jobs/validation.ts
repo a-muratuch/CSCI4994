@@ -29,7 +29,6 @@ export function validateSchedule(value: unknown): {
     );
   };
   if (!validDate(date)) return error;
-  // Phase 9: a long-distance move has a later delivery day and a return day.
   const endDateValue = Reflect.get(value, "endDate"),
     returnDateValue = Reflect.get(value, "returnDate");
   const endDate =

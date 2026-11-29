@@ -1,4 +1,4 @@
-import type { Day, Availability, WorkerJobView } from "./types";
+import type { Day, Availability, Job } from "./types";
 export const days = [
   "Monday",
   "Tuesday",
@@ -56,6 +56,32 @@ export function overlaps(
 ) {
   return aStart < bEnd && bStart < aEnd;
 }
-export function dayForJob(job: WorkerJobView): Day {
-  return days[(new Date(`${job.date}T12:00:00`).getDay() + 6) % 7];
+/** The weekday of a civil date (YYYY-MM-DD). */
+function dayOf(date: string): Day {
+  return days[(new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7];
+}
+/**
+ * Whether a job falls outside saved weekly availability on any day it
+ * occupies, using the same rule as the database's slot check: available
+ * every day of the span, from the start time on day one, and to the end time
+ * on the delivery day when the crew does not drive back.
+ */
+export function outsideAvailability(
+  job: Pick<Job, "date" | "start" | "end" | "endDate" | "returnDate">,
+  availability: Availability[],
+): boolean {
+  const endDate = job.endDate ?? job.date;
+  const lastDay = job.returnDate ?? endDate;
+  for (
+    let d = new Date(`${job.date}T12:00:00Z`);
+    d.toISOString().slice(0, 10) <= lastDay;
+    d.setUTCDate(d.getUTCDate() + 1)
+  ) {
+    const date = d.toISOString().slice(0, 10);
+    const row = availability.find((item) => item.day === dayOf(date));
+    if (!row?.available) return true;
+    if (date === job.date && job.start < row.start) return true;
+    if (!job.returnDate && date === endDate && job.end > row.end) return true;
+  }
+  return false;
 }

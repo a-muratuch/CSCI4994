@@ -1,4 +1,3 @@
--- Phase 8D preferred arrival windows: owner-only, pending requests only.
 -- Fictional temporary accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;

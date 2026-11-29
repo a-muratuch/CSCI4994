@@ -1,5 +1,3 @@
-// Reasons a customer gives when declining an estimate (Phase 8C). The keys
-// match the database check on estimates.decline_reason.
 export const declineReasons = [
   { key: "price", label: "The price is too high", changes: true },
   { key: "date", label: "The date or timing does not work", changes: true },

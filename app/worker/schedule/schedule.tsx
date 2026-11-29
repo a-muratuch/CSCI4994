@@ -7,7 +7,7 @@ import {
 import { moveTitle } from "@/lib/reference";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
-import { dayForJob } from "@/lib/domain";
+import { outsideAvailability } from "@/lib/domain";
 import type { WorkerWorkspace } from "@/lib/workers/data";
 import { Heading, StatusBadge, linkClass, panelClass } from "../worker-ui";
 
@@ -35,13 +35,8 @@ export default function SchedulePage({ jobs, availability }: WorkerWorkspace) {
           ) : (
             <ul aria-label="Assigned appointments" className="divide-y">
               {scheduled.map((job) => {
-                const preference = availability.find(
-                  (row) => row.day === dayForJob(job),
-                );
-                const outside =
-                  !preference?.available ||
-                  job.start < preference.start ||
-                  job.end > preference.end;
+                // Every day of a multi-day trip, not only the pickup day.
+                const outside = outsideAvailability(job, availability);
                 return (
                   <li
                     key={job.id}

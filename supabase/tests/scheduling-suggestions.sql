@@ -1,5 +1,3 @@
--- Phase 7B scheduling context and turnaround setting. Fictional temporary
--- accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;

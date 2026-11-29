@@ -23,6 +23,8 @@ for (const name of [
   "components",
   "lib",
   "public",
+  // The request proxy (auth redirects, session refresh) must be tested too.
+  "proxy.ts",
   "package.json",
   "tsconfig.json",
   "next.config.ts",

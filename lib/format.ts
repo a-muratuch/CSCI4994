@@ -47,7 +47,6 @@ export function formatTime(value: string) {
   const a = clock(value);
   return a ? `${a.time} ${a.period} CT` : "Not set";
 }
-/** Work time of a job; long-distance jobs show delivery and return days (Phase 9). */
 export function formatWork(job: {
   start: string;
   end: string;

@@ -100,7 +100,6 @@ export async function advanceJob(
   }
 }
 
-/** Tell the customer the crew is on the way (moving day only; Phase 8G). */
 export async function markOnTheWay(
   id: string,
   revision: number,

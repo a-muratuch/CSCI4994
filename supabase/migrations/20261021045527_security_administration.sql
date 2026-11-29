@@ -1,4 +1,3 @@
--- Phase 5: apply only after owner approval. Preserves existing records.
 begin;
 alter table public.profiles add column active boolean not null default true;
 alter table public.trucks add column active boolean not null default true;

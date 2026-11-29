@@ -20,7 +20,6 @@ export function ScheduleSuggestion({
   end: string;
   disabled: boolean;
   onApply: (workerIds: string[], truckId: string) => void;
-  /** Phase 9: long-distance job spanning several days. */
   multiDay?: boolean;
 }) {
   const id = useId();

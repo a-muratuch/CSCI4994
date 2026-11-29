@@ -89,8 +89,16 @@ export function progressFor(
             : estimate?.status === "awaiting"
               ? 1
               : 0;
+  // An accepted estimate without an appointment is still being scheduled.
+  const booked = move.stage !== "requested" && move.stage !== "cancelled";
   return stepsFrom(
-    ["Request", "Estimate", "Booked", "Move day", "Delivered"],
+    [
+      "Request",
+      "Estimate",
+      booked ? "Booked" : "Scheduling",
+      "Move day",
+      "Delivered",
+    ],
     current,
   );
 }

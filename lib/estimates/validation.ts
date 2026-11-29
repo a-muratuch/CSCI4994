@@ -121,10 +121,6 @@ export type EstimateDefaults = {
   terms: string;
 };
 
-/**
- * Standard inclusions, exclusions and terms (Phase 8B) from a form with one
- * list item per line. Uses the same limits as an estimate.
- */
 export function validateEstimateDefaults(
   value: unknown,
 ): { input: EstimateDefaults } | { errors: Record<string, string> } {

@@ -16,8 +16,6 @@ export default async function Page({ params }: PageProps<"/admin/jobs/[id]">) {
   if (result.error) return <RecordsUnavailable title="Schedules unavailable" />;
   const job = result.data.jobs.find((j) => j.id === id);
   if (!job) notFound();
-  // Warn when an upcoming job cannot be reached in time from the team's or
-  // truck's previous job that day (Phase 7B travel rule). Advisory only.
   let travelWarnings: string[] = [];
   const assignment = result.data.assignments.find((a) => a.jobId === id);
   if (job.status === "scheduled" && assignment) {

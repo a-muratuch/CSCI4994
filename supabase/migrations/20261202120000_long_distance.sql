@@ -1,9 +1,3 @@
--- Phase 9A: long-distance (multi-day) moves, including the crew driving the
--- truck back. A job now occupies its crew and truck for a span:
---   local:          scheduled_date start_time → end_date end_time (same day)
---   long-distance:  scheduled_date start_time → end of return_date
--- Every overlap check uses that span. Existing jobs stay local.
--- Apply to the hosted project only after owner approval.
 begin;
 
 alter table public.jobs add column end_date date, add column return_date date;

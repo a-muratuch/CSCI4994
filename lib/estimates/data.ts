@@ -142,10 +142,8 @@ export async function estimateWorkspace(
               ? "Estimate accepted"
               : "Estimate declined",
       date: chicagoToday(new Date(e.occurred_at)),
-      detail:
-        e.new_status === "accepted"
-          ? "Acceptance does not confirm an appointment."
-          : "",
+      // A booked appointment appears as its own scheduling entry.
+      detail: "",
     }));
     moves.forEach((move) => {
       const related = mapped.find((e) => e.requestId === move.id);

@@ -1,6 +1,3 @@
-// The administrator's "Needs action" list (Phase 8F): one entry per move that
-// is waiting on someone, oldest and most urgent first. Pure, so it is tested
-// without a database. Dates are Central Time "YYYY-MM-DD" strings.
 import type { EstimateView, History, Job, MoveView } from "../domain";
 
 export type QueueKind =

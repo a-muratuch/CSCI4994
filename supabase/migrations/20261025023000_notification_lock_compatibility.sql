@@ -1,6 +1,5 @@
 -- Notification recipient FKs take KEY SHARE locks. NO KEY UPDATE still serializes
 -- each actor's rate checks while permitting those non-key-changing FK reads.
--- Apply to hosted projects only with separate owner approval.
 begin;
 create or replace function rebel_move_private.limit_creations() returns trigger
 language plpgsql security definer set search_path='' as $$

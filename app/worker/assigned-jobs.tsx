@@ -44,8 +44,13 @@ function otherCrew(job: Job) {
   return job.crew.map((name) => name.split(/\s+/)[0]).join(", ");
 }
 
-// "Earlier" holds past-dated jobs that are still open; it shows only when
+// "Earlier" holds open jobs whose last day has passed; it shows only when
 // there are any.
+/** The last day a job occupies: the return day, else the delivery day. */
+function lastDay(job: Job) {
+  return job.returnDate ?? job.endDate ?? job.date;
+}
+
 const filters = ["Upcoming", "This week", "In progress", "Earlier"] as const;
 type Filter = (typeof filters)[number];
 
@@ -56,7 +61,6 @@ export default function AssignedJobsPage({
 }: Pick<WorkerWorkspace, "jobs"> & {
   /** Today's date in Central Time (YYYY-MM-DD). */
   today: string;
-  /** Crew progress steps (Phase 8G) are available. */
   progressReady: boolean;
 }) {
   const router = useRouter();
@@ -67,16 +71,20 @@ export default function AssignedJobsPage({
   const active = jobs
     .filter((job) => job.status === "scheduled" || job.status === "in-progress")
     .sort((a, b) => `${a.date}${a.start}`.localeCompare(`${b.date}${b.start}`));
-  const todayJob = active.find((job) => job.date === today);
+  // A multi-day job stays today's job until its last day.
+  const todayJob = active.find(
+    (job) => job.date <= today && lastDay(job) >= today,
+  );
   const nextJob = todayJob ?? active.find((job) => job.date > today);
   const matches = (job: Job, option: Filter) =>
     option === "In progress"
       ? job.status === "in-progress"
       : option === "This week"
-        ? daysBetween(today, job.date) >= 0 && daysBetween(today, job.date) < 7
+        ? daysBetween(today, lastDay(job)) >= 0 &&
+          daysBetween(today, job.date) < 7
         : option === "Earlier"
-          ? job.date < today
-          : job.date >= today;
+          ? lastDay(job) < today
+          : lastDay(job) >= today;
   const count = (option: Filter) =>
     active.filter((job) => job.id !== nextJob?.id && matches(job, option))
       .length;
@@ -85,7 +93,10 @@ export default function AssignedJobsPage({
   );
   // Same rule as the job page: only on the job date, once.
   const canMarkOnTheWay =
-    progressReady && todayJob?.status === "scheduled" && !todayJob.onTheWay;
+    progressReady &&
+    todayJob?.date === today &&
+    todayJob.status === "scheduled" &&
+    !todayJob.onTheWay;
 
   return (
     <>
@@ -97,7 +108,11 @@ export default function AssignedJobsPage({
       {nextJob && (
         <HeroPanel
           className="mb-6"
-          eyebrow={`${nextJob === todayJob ? "Today" : "Next job"} · ${formatShortDate(nextJob.date)}`}
+          eyebrow={
+            nextJob === todayJob
+              ? `Today · ${formatShortDate(today)}`
+              : `Next job · ${formatShortDate(nextJob.date)}`
+          }
           title={`${nextJob.customer} · ${moveTitle(nextJob)}`}
           actions={
             <>

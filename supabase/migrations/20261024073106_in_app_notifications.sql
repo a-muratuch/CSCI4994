@@ -1,4 +1,3 @@
--- Additive, prospective notifications. Hosted application requires separate owner approval.
 begin;
 create table public.notifications (
  id uuid primary key default gen_random_uuid(),

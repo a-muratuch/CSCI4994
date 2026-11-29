@@ -14,7 +14,6 @@ export type CalendarJob = {
   workers: { id: string; name: string }[];
   /** Set when this job cannot be reached in time from a crew's or truck's previous job. */
   travelWarning?: string;
-  /** Phase 9: one day of a long-distance trip (the job repeats on each day). */
   trip?: TripDay;
 };
 export type TripDay = {

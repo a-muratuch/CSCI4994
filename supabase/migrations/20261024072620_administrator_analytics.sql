@@ -1,4 +1,3 @@
--- Additive analytics only. Apply to the hosted project only after owner approval.
 begin;
 create view public.analytics_requests with (security_invoker=true,security_barrier=true) as
 select r.id, (r.created_at at time zone 'America/Chicago')::date as requested_on,

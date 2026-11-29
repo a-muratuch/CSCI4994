@@ -70,7 +70,6 @@ export async function scheduleOptions(
   estimateId: unknown,
   date: unknown,
   jobId: unknown,
-  /** Phase 9: return day of a multi-day span. */
   until: unknown = null,
 ) {
   try {
@@ -156,7 +155,6 @@ export async function saveSchedule(
       ...(jobId
         ? { p_job_id: jobId as string, p_expected_revision: revision as number }
         : {}),
-      // Long-distance only, so same-day saves also work before Phase 9.
       ...(input.returnDate
         ? { p_end_date: input.endDate, p_return_date: input.returnDate }
         : {}),
@@ -183,11 +181,6 @@ export async function saveSchedule(
   }
 }
 
-/**
- * Propose an appointment on a draft estimate (Phase 8E), with the same checks
- * as scheduling. A null value removes the proposal. The customer's acceptance
- * books it only if nothing changed for that crew and truck since.
- */
 export async function saveProposal(
   estimateId: unknown,
   value: unknown,
@@ -256,10 +249,6 @@ export async function saveProposal(
   }
 }
 
-/**
- * Let the crew complete a job without a delivery photo (Phase 8G), for
- * example when a phone is broken. Recorded in the job history.
- */
 export async function waiveDeliveryPhoto(
   jobId: unknown,
   note: unknown,

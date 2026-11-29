@@ -16,7 +16,6 @@ export type MovePhoto = {
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42P01", "42703"].includes(code ?? "");
 
-// Hide photo controls until the owner applies the Phase 7C migration.
 export const photosReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("photo_capabilities");

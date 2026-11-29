@@ -1,4 +1,3 @@
--- Phase 7C move photo access rules for the table, functions and Storage.
 -- Fictional temporary accounts only; every change is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;

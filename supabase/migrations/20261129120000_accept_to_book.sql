@@ -1,6 +1,3 @@
--- Phase 8E: busy-day hints for customers, a proposed appointment on an
--- estimate and acceptance that books it when it is still free.
--- Additive only; apply to the hosted project only after owner approval.
 begin;
 
 -- What the customer sees: the proposed date and arrival window only.

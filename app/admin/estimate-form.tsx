@@ -33,7 +33,6 @@ export function EstimateForm({
   estimate?: Estimate;
   /** Inventory-based suggestion inputs, when available for a new draft. */
   suggestion?: SuggestionInput;
-  /** Standard inclusions, exclusions and terms for a new draft (Phase 8B). */
   defaults?: EstimateDefaults;
   /** Short request summary for the side card, e.g. customer and route. */
   context?: React.ReactNode;
@@ -73,7 +72,7 @@ export function EstimateForm({
   const [terms, setTerms] = useState(
     estimate?.terms ??
       defaults?.terms ??
-      "These terms are not a binding quote. No payment is collected. Acceptance does not confirm a date; an admin must schedule the move and assign resources.",
+      "These terms are not a binding quote. No payment is collected. Acceptance books a proposed appointment only when this estimate shows one and the crew and truck are still free; otherwise an admin schedules the move and assigns resources.",
   );
   const publishDialog = useRef<HTMLDialogElement>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});

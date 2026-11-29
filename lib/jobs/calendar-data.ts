@@ -31,7 +31,6 @@ export async function calendarData(start: string, end: string) {
   };
   try {
     const client = await serverSupabase();
-    // Phase 9: trips can start up to 30 days before the week and still be away.
     const trips = await longDistanceReady();
     const earliest = trips
       ? new Date(Date.parse(`${start}T12:00:00Z`) - 30 * 86400000)
@@ -119,7 +118,6 @@ export async function calendarData(start: string, end: string) {
         trip,
       }));
     });
-    // Flag saved back-to-back jobs that break the travel-time rule (Phase 7B).
     const travel = (await schedulingReady())
       ? await travelHelper(client)
       : null;

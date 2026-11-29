@@ -239,7 +239,6 @@ test("full local workflow persists and mobile navigation supports keyboard dismi
       ),
     ).toBe(true);
   }
-  // Arrived starts the job; completing needs a delivery photo (Phase 8G).
   await page.getByRole("button", { name: "Mark arrived", exact: true }).click();
   await page
     .getByRole("button", { name: "Confirm progress", exact: true })

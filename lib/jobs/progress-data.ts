@@ -6,7 +6,6 @@ import { logFailure } from "@/lib/server-log";
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42P01", "42703"].includes(code ?? "");
 
-// "On the way", the delivery-photo rule and its waiver (Phase 8G).
 export const crewProgressReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("crew_progress_capabilities");
@@ -15,7 +14,6 @@ export const crewProgressReady = cache(async () => {
   return !error && data === 14;
 });
 
-// Multi-day (long-distance) jobs (Phase 9).
 export const longDistanceReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("long_distance_capabilities");

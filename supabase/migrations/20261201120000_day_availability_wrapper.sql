@@ -1,8 +1,3 @@
--- Follow-up to Phase 8E: keep the privileged day-hint query in the private
--- schema behind a security-invoker public wrapper, like every other function
--- in this project. Same behaviour and output; clears the Supabase advisor
--- warning about a SECURITY DEFINER function in the public API.
--- Apply to the hosted project only after owner approval.
 begin;
 
 create function rebel_move_private.day_availability(p_from date, p_days integer) returns table(day date, status text)

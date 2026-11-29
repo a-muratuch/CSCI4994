@@ -216,8 +216,6 @@ test("request edits and cancellation, responsive admin search, revised estimates
   ).toHaveCount(0);
   await login(page, "admin");
   await page.goto(`/admin/estimates/${next}/schedule`);
-  // The journey test leaves this crew in Tupelo at 12:00; Oxford is about 2 h
-  // away (Phase 7B travel rule), so 14:00 is the earliest feasible start.
   await page.getByLabel("Work start (CT)", { exact: true }).fill("14:00");
   await page.getByLabel("Work end (CT)", { exact: true }).fill("17:00");
   await page

@@ -1,5 +1,3 @@
--- Phase 8B: standard estimate text saved once in pricing settings. Additive only.
--- Apply to the hosted project only after owner approval. Requires Phase 7A.
 -- New estimate drafts start from these lists and terms; saved estimates keep
 -- their own copies, so changing the defaults never changes an estimate.
 begin;

@@ -17,7 +17,6 @@ export type MoveRequest = RequestInput & {
   destinationAddress?: import("../requests/address").Address;
   revision?: number;
   requestStatus?: "pending" | "cancelled";
-  /** Customer's preferred arrival window key (Phase 8D), if any. */
   preferredWindow?: string | null;
 };
 export type Estimate = {
@@ -31,11 +30,11 @@ export type Estimate = {
   inclusions: string[];
   exclusions: string[];
   terms: string;
-  /** Present after a customer declines with a reason (Phase 8C). */
   declineReason?: string | null;
   declineNote?: string | null;
-  /** Proposed appointment shown to the customer (Phase 8E), if any. */
   proposal?: { date: string; arrivalStart: string; arrivalEnd: string } | null;
+  /** A proposal existed but its arrival window has ended. */
+  proposalExpired?: boolean;
 };
 export type JobStatus = "scheduled" | "in-progress" | "completed" | "cancelled";
 export type Job = {
@@ -50,12 +49,9 @@ export type Job = {
   revision: number;
   arrivalStart: string;
   arrivalEnd: string;
-  /** Phase 9: delivery day and, for long-distance moves, the day the crew is back. */
   endDate?: string;
   returnDate?: string | null;
-  /** Phase 8G: the crew marked "On the way". */
   onTheWay?: boolean;
-  /** Phase 8G: an administrator allowed completion without a delivery photo. */
   photoWaived?: boolean;
   photoWaiverNote?: string | null;
 };
@@ -81,7 +77,6 @@ export type ScheduleInput = {
   date: string;
   start: string;
   end: string;
-  /** Phase 9: delivery day (end applies to it) and the day the crew is back. */
   endDate?: string;
   returnDate?: string;
   arrivalStart: string;
@@ -97,11 +92,9 @@ export type MoveView = MoveRequest & {
     arrival: string;
     start: string;
     end: string;
-    /** Phase 9: delivery day of a long-distance move (customers never see the return day). */
     deliveryDate?: string;
   };
   team?: string[];
-  /** Phase 8G: the crew marked "On the way" for this move's job. */
   crewOnTheWay?: boolean;
   history: History[];
 };

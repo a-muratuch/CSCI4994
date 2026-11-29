@@ -34,7 +34,6 @@ export function EstimateDetails({
   askReason = false,
 }: {
   id: string;
-  /** Declining asks for a reason (Phase 8C, when available). */
   askReason?: boolean;
   data: Pick<EstimateWorkspace, "estimates"> & {
     moves: {
@@ -188,7 +187,9 @@ export function EstimateDetails({
                 </div>
               ) : (
                 <p className="text-sm leading-6 text-muted-foreground">
-                  Accepting this estimate does not confirm your moving date.
+                  {estimate.proposalExpired
+                    ? "The proposed time has passed. Accepting saves your decision, and we will confirm a new moving date with you."
+                    : "Accepting this estimate does not confirm your moving date."}
                 </p>
               )}
               <div className="flex flex-col gap-2.5">
@@ -227,7 +228,11 @@ export function EstimateDetails({
           {estimate.status !== "awaiting" && !feedback && (
             <p className="text-sm leading-6 text-muted-foreground">
               {estimate.status === "accepted"
-                ? "This estimate has been accepted. Acceptance does not confirm a moving date."
+                ? move.stage === "requested"
+                  ? "This estimate has been accepted. An administrator will confirm your moving date."
+                  : move.stage === "cancelled"
+                    ? "This estimate was accepted, but the move was cancelled. Your move page has the details."
+                    : "This estimate has been accepted and your move is booked. Your move page shows the appointment."
                 : "This estimate has been declined and is marked for coordinator review."}
             </p>
           )}

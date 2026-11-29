@@ -107,12 +107,9 @@ type FormProps = {
   structured?: boolean;
   initial?: Draft;
   edit?: { id: string; revision: number };
-  /** Offer arrival windows (Phase 8D, when available) and the saved choice. */
   windows?: boolean;
   initialWindow?: string | null;
-  /** Offer photo uploads right after saving a new request (Phase 8D). */
   photos?: boolean;
-  /** Busy-day hints for the next weeks (Phase 8E), when available. */
   dayHints?: DayHint[];
 };
 

@@ -1,4 +1,3 @@
--- Phase 4 workflow foundation. Proposed for hosted use only after owner approval.
 begin;
 alter table public.move_requests add column revision integer not null default 1 check (revision > 0),
  add column status text not null default 'pending' check (status in ('pending','cancelled')),

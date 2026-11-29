@@ -29,7 +29,6 @@ export default function JobDetailsPage({
   photos,
 }: Pick<WorkerWorkspace, "jobs"> & {
   phone?: string;
-  /** Phase 8G steps, when available: delivery photos so far and today's date. */
   progress?: { deliveryPhotos: number; today: string };
   /** The photos panel; the upload shortcut links to it. */
   photos?: React.ReactNode;

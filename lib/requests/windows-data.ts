@@ -7,7 +7,6 @@ import { chicagoToday } from "./validation";
 const missing = (code?: string) =>
   ["PGRST202", "PGRST205", "42883", "42P01", "42703"].includes(code ?? "");
 
-// Arrival windows stay hidden until the owner applies the Phase 8D migration.
 export const arrivalWindowsReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("arrival_window_capabilities");
@@ -18,10 +17,6 @@ export const arrivalWindowsReady = cache(async () => {
 
 export type DayHint = { day: string; status: "open" | "limited" | "full" };
 
-/**
- * Busy-day hints for the next 62 days (Phase 8E): only open, limited or full
- * per day. Null when unavailable; the form then works without hints.
- */
 export async function loadDayHints(): Promise<DayHint[] | null> {
   const client = await serverSupabase();
   const { data: ready, error: readyError } = await client.rpc(

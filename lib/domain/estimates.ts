@@ -39,3 +39,24 @@ export function estimateError(input: EstimateInput): string | undefined {
   )
     return "Provide inclusions, exclusions (write None if applicable), and terms within the field limits.";
 }
+/**
+ * Whether a proposed appointment's arrival window has ended in Central Time,
+ * matching the database: such a proposal can no longer be booked.
+ */
+export function proposalExpired(
+  proposal: { date: string; arrivalEnd: string },
+  now = new Date(),
+) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)!.value;
+  const local = `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}`;
+  return `${proposal.date}T${proposal.arrivalEnd}` <= local;
+}

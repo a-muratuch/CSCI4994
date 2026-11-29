@@ -7,10 +7,6 @@ import { formatDate } from "@/lib/format";
 import { JobForm } from "../../job-form";
 import { Panel } from "../../admin-ui";
 
-/**
- * Phase 8E: on a draft, propose an appointment with the estimate; afterwards,
- * show what was proposed. Hidden until the booking migration is applied.
- */
 export async function ProposalPanel({
   estimateId,
   status,

@@ -143,10 +143,6 @@ export async function publishEstimate(
     };
   }
 }
-/**
- * Accept or decline. A decline may carry a reason and note (Phase 8C); they
- * are saved together with the decision when that feature is available.
- */
 export async function decideEstimate(
   id: unknown,
   decision: unknown,
