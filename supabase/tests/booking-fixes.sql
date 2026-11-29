@@ -1,6 +1,8 @@
 -- Booking fixes: an appointment whose arrival window has ended today cannot be
 -- proposed or booked. Fictional temporary accounts only; every change is rolled back.
--- Uses the first minutes after midnight (Central Time) as the ended window.
+-- Uses the first minutes after midnight (Central Time) as the ended window;
+-- right after midnight it first waits until that window has ended.
+select pg_sleep(greatest(0, 125 - extract(epoch from (now() at time zone 'America/Chicago')::time)));
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
