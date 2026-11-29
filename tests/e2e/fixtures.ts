@@ -18,7 +18,9 @@ export async function streamedContentSettled(page: Page) {
 
 /** `test` whose page waits for streamed content after goto and reload. */
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  // Playwright's callback is named `provide`, not `use`, so the React hooks
+  // lint rule does not mistake it for React's use().
+  page: async ({ page }, provide) => {
     const goto = page.goto.bind(page);
     const reload = page.reload.bind(page);
     page.goto = async (...args: Parameters<Page["goto"]>) => {
@@ -31,6 +33,6 @@ export const test = base.extend({
       await streamedContentSettled(page);
       return response;
     };
-    await use(page);
+    await provide(page);
   },
 });
