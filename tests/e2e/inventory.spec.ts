@@ -156,9 +156,7 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
     page.getByRole("main").getByText(/11 items · 80 cu ft/),
   ).toBeVisible();
   await page.goto(`/admin/requests/${requestId}/estimate`);
-  // Right after a full page load, React can briefly keep a hidden server copy
-  // of the streamed page outside <main> until it reveals the section, so
-  // every text and label lookup on this page stays inside the page content.
+  // Look inside <main> so a hidden copy of the page is never matched.
   const main = page.getByRole("main");
   const miles = main.getByLabel("One-way distance (miles)");
   await expect(miles).toBeEnabled();

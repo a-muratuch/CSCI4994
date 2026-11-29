@@ -2,24 +2,16 @@ import { test as base, type Page } from "@playwright/test";
 
 export { expect, type Page } from "@playwright/test";
 
-/**
- * Waits until React has revealed every streamed section of a freshly loaded
- * page. Until then React may keep a hidden server copy of the page in a
- * <div hidden id="S:…"> outside <main>, and if it renders its own copy first
- * it replaces elements (dropping focus). On slow CI runners this lasts a few
- * hundred milliseconds, so lookups could match two copies and focus could be
- * lost. Pages without streamed sections continue at once.
- */
+// After a page loads, wait until React has finished swapping in the streamed
+// content. Before that, a hidden copy of the page can still be in the DOM.
 export async function streamedContentSettled(page: Page) {
   await page.waitForFunction(
     () => !document.querySelector('div[hidden][id^="S:"]'),
   );
 }
 
-/** `test` whose page waits for streamed content after goto and reload. */
 export const test = base.extend({
-  // Playwright's callback is named `provide`, not `use`, so the React hooks
-  // lint rule does not mistake it for React's use().
+  // Named `provide` instead of `use` so the React hooks lint rule ignores it.
   page: async ({ page }, provide) => {
     const goto = page.goto.bind(page);
     const reload = page.reload.bind(page);

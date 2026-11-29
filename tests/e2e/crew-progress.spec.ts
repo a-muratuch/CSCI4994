@@ -116,9 +116,7 @@ commit;`);
   await expect(
     page.getByRole("button", { name: "Mark completed", exact: true }),
   ).toBeDisabled();
-  // Right after a full page load, React can briefly keep a hidden server copy
-  // of the streamed page outside <main> until it reveals the section, so
-  // text and label lookups stay inside the page content.
+  // Look inside <main> so a hidden copy of the page is never matched.
   await expect(
     page
       .getByRole("main")
