@@ -156,7 +156,7 @@ exception when check_violation then
   raise exception 'Capacity must be 50 to 5,000 cubic feet' using errcode = '22023';
 end $$;
 
--- Exposed invoker wrappers, matching earlier phases.
+-- Exposed invoker wrappers, matching the other functions.
 create function public.set_request_items(p_request_id uuid, p_revision integer, p_items jsonb) returns integer
 language sql security invoker set search_path='' as $$ select rebel_move_private.set_request_items(p_request_id, p_revision, p_items); $$;
 create function public.save_inventory_item(p_id uuid, p_name text, p_room text, p_cubic_feet numeric, p_weight_lb integer, p_active boolean) returns uuid

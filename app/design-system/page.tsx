@@ -333,8 +333,8 @@ export default function DesignSystemPage() {
               Page patterns
             </h2>
             <p className="text-sm text-muted-foreground">
-              Shared pieces from the redesign mockups, shown with sample values.
-              Links point back to this page.
+              Shared components, shown with sample values. Links point back to
+              this page.
             </p>
           </div>
 
