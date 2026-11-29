@@ -4,7 +4,14 @@ export default defineConfig({
   workers: 1,
   timeout: 180000,
   expect: { timeout: 20000 },
-  use: { baseURL: "http://localhost:3100", trace: "retain-on-failure" },
+  use: {
+    baseURL: "http://localhost:3100",
+    trace: "retain-on-failure",
+    // Full Chromium in new headless mode, not the headless shell: on CI the
+    // shell could stop producing animation frames on an idle page, so React
+    // never revealed streamed sections and left a hidden duplicate behind.
+    channel: "chromium",
+  },
   webServer: {
     command: "node scripts/e2e-server.mjs",
     url: "http://localhost:3100",

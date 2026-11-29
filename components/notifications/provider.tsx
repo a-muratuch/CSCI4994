@@ -1,7 +1,6 @@
 "use client";
 import {
   createContext,
-  startTransition,
   useCallback,
   useContext,
   useEffect,
@@ -57,17 +56,13 @@ export function NotificationProvider({
     const turn = ++sequence.current;
     try {
       const next = await fetchNotifications(role);
-      if (alive.current && turn === sequence.current)
-        // Background updates are transitions: an urgent update reaching a
-        // streamed page section that has not hydrated yet makes React render
-        // it again on the client, leaving a duplicate server copy behind.
-        startTransition(() => {
-          setState(next);
-          setVersion((v) => v + 1);
-        });
+      if (alive.current && turn === sequence.current) {
+        setState(next);
+        setVersion((v) => v + 1);
+      }
     } catch {
       if (alive.current && turn === sequence.current)
-        startTransition(() => setState({ state: "error" }));
+        setState({ state: "error" });
     }
   }, [role]);
   useEffect(() => {
@@ -94,21 +89,17 @@ export function NotificationProvider({
       timer = setTimeout(() => void refresh(), 200);
     };
     const connected = () => {
-      startTransition(() => setLive("Live updates connected."));
+      setLive("Live updates connected.");
       changed();
     };
     const unavailable = () =>
-      startTransition(() =>
-        setLive(
-          "Live updates interrupted. Reconnecting; you can refresh notifications.",
-        ),
+      setLive(
+        "Live updates interrupted. Reconnecting; you can refresh notifications.",
       );
     const revoked = () => {
       stream.close();
-      startTransition(() => {
-        setState({ state: "error" });
-        setLive("Account access changed. Sign in again.");
-      });
+      setState({ state: "error" });
+      setLive("Account access changed. Sign in again.");
     };
     stream.addEventListener("ready", connected);
     stream.addEventListener("change", changed);
