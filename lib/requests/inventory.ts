@@ -71,21 +71,18 @@ export function validateInventory(
   for (const line of value) {
     if (!line || typeof line !== "object")
       return { error: "Reopen the inventory list." };
-    const quantity = Reflect.get(line, "quantity");
+    const quantity = line.quantity;
     if (!wholeNumberBetween(quantity, 1, inventoryLimits.quantity))
       return {
         error: `Quantities must be whole numbers from 1 to ${inventoryLimits.quantity}.`,
       };
-    const catalogId = Reflect.get(line, "catalogId");
+    const catalogId = line.catalogId;
     if (typeof catalogId === "string") {
       if (!isUuid(catalogId)) return { error: "Reopen the inventory list." };
       payload.push({ catalogId, quantity: quantity as number });
       continue;
     }
-    const label = Reflect.get(line, "label"),
-      room = Reflect.get(line, "room"),
-      cubicFeet = Reflect.get(line, "cubicFeet"),
-      weightLb = Reflect.get(line, "weightLb");
+    const { label, room, cubicFeet, weightLb } = line;
     if (
       typeof label !== "string" ||
       !label.trim() ||

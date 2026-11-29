@@ -10,10 +10,10 @@ export function validateEstimate(value: unknown): {
       "Provide 1–20 valid pricing lines, scope lists and terms within the field limits.",
   };
   if (!value || typeof value !== "object") return fail;
-  const lines = Reflect.get(value, "lines");
-  const inclusions = Reflect.get(value, "inclusions");
-  const exclusions = Reflect.get(value, "exclusions");
-  const terms = Reflect.get(value, "terms");
+  const { lines, inclusions, exclusions, terms } = value as Record<
+    string,
+    unknown
+  >;
   if (
     !Array.isArray(lines) ||
     lines.length < 1 ||
@@ -26,8 +26,8 @@ export function validateEstimate(value: unknown): {
   const clean: EstimateInput["lines"] = [];
   for (const line of lines) {
     if (!line || typeof line !== "object") return fail;
-    const label = Reflect.get(line, "label"),
-      amount = Reflect.get(line, "amountCents");
+    const label = line.label,
+      amount = line.amountCents;
     if (
       typeof label !== "string" ||
       !label.trim() ||
@@ -72,7 +72,8 @@ export function estimateFieldErrors(value: unknown): Record<string, string> {
   const errors: Record<string, string> = {};
   if (!value || typeof value !== "object")
     return { form: "Enter an estimate." };
-  const lines = Reflect.get(value, "lines");
+  const data = value as Record<string, unknown>;
+  const lines = data.lines;
   if (!Array.isArray(lines) || lines.length < 1 || lines.length > 20)
     errors.lines = "Use 1–20 pricing lines.";
   else
@@ -90,7 +91,7 @@ export function estimateFieldErrors(value: unknown): Record<string, string> {
           "Enter a non-negative amount with up to two decimal places.";
     });
   for (const key of ["inclusions", "exclusions"]) {
-    const items = Reflect.get(value, key);
+    const items = data[key];
     if (
       !Array.isArray(items) ||
       items.length < 1 ||
@@ -101,7 +102,7 @@ export function estimateFieldErrors(value: unknown): Record<string, string> {
     )
       errors[key] = "Enter 1–20 items, up to 500 characters each.";
   }
-  const terms = Reflect.get(value, "terms");
+  const terms = data.terms;
   if (typeof terms !== "string" || !terms.trim() || terms.trim().length > 2000)
     errors.terms = "Enter terms of 1–2,000 characters.";
   return errors;
@@ -126,7 +127,9 @@ export function validateEstimateDefaults(
 ): { input: EstimateDefaults } | { errors: Record<string, string> } {
   const text = (key: string) => {
     const field =
-      value && typeof value === "object" ? Reflect.get(value, key) : undefined;
+      value && typeof value === "object"
+        ? (value as Record<string, unknown>)[key]
+        : undefined;
     return typeof field === "string" ? field : "";
   };
   const input = {

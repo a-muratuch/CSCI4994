@@ -23,11 +23,12 @@ export function dollarsToCents(value: unknown) {
 
 export function validateCatalogItem(value: unknown): CatalogInput | null {
   if (!value || typeof value !== "object") return null;
-  const name = Reflect.get(value, "name"),
-    room = Reflect.get(value, "room"),
-    cubicFeet = Number(Reflect.get(value, "cubicFeet")),
-    weightLb = Number(Reflect.get(value, "weightLb")),
-    active = Reflect.get(value, "active");
+  const data = value as Record<string, unknown>;
+  const name = data.name,
+    room = data.room,
+    cubicFeet = Number(data.cubicFeet),
+    weightLb = Number(data.weightLb),
+    active = data.active;
   if (
     typeof name !== "string" ||
     !name.trim() ||
@@ -61,7 +62,7 @@ export type PricingInput = {
 /** Form values arrive as strings; money fields are dollars. */
 export function validatePricing(value: unknown): PricingInput | null {
   if (!value || typeof value !== "object") return null;
-  const get = (key: string) => Reflect.get(value, key);
+  const get = (key: string) => (value as Record<string, unknown>)[key];
   const workerHourlyCents = dollarsToCents(get("workerHourly")),
     truckFeeCents = dollarsToCents(get("truckFee")),
     perMileCents = dollarsToCents(get("perMile")),

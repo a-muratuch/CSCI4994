@@ -197,8 +197,7 @@ export function tightTravel(
 export function addressPoint(address: unknown) {
   if (!address || typeof address !== "object")
     return { zip: null, place: null };
-  const zip = Reflect.get(address, "zip"),
-    city = Reflect.get(address, "city");
+  const { zip, city } = address as Record<string, unknown>;
   const z = typeof zip === "string" && zip.trim() ? zip.trim() : null;
   const c = typeof city === "string" && city.trim() ? city.trim() : null;
   return { zip: z, place: [c, z].filter(Boolean).join(" ") || null };

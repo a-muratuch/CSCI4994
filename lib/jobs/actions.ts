@@ -140,7 +140,7 @@ export async function saveSchedule(
       estimateId as string,
       input,
       jobId as string | null,
-      Reflect.get(value as object, "confirmUnknownTravel") === true,
+      (value as Record<string, unknown>).confirmUnknownTravel === true,
     );
     if (travel) return { ok: false, ...travel };
     const { data, error } = await client.rpc("save_job", {
@@ -205,7 +205,7 @@ export async function saveProposal(
         estimateId as string,
         input,
         null,
-        Reflect.get(value as object, "confirmUnknownTravel") === true,
+        (value as Record<string, unknown>).confirmUnknownTravel === true,
       );
       if (travel) return { ok: false, ...travel };
     }

@@ -34,7 +34,7 @@ export async function createRequest(
   // sent and the inventory feature is available to save them.
   const inventoryLines =
     input && typeof input === "object"
-      ? Reflect.get(input, "inventory")
+      ? (input as Record<string, unknown>).inventory
       : undefined;
   const itemsOptional =
     Array.isArray(inventoryLines) &&

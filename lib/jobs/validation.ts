@@ -9,13 +9,10 @@ export function validateSchedule(value: unknown): {
       "Choose a valid date, work interval, arrival window, worker and truck. Long-distance moves also need delivery and return dates.",
   };
   if (!value || typeof value !== "object") return error;
-  const date = Reflect.get(value, "date"),
-    start = Reflect.get(value, "start"),
-    end = Reflect.get(value, "end"),
-    arrivalStart = Reflect.get(value, "arrivalStart"),
-    arrivalEnd = Reflect.get(value, "arrivalEnd");
-  const workers = Reflect.get(value, "workerIds"),
-    truck = Reflect.get(value, "truckId");
+  const data = value as Record<string, unknown>;
+  const { date, start, end, arrivalStart, arrivalEnd } = data;
+  const workers = data.workerIds,
+    truck = data.truckId;
   const validDate = (d: unknown): d is string => {
     if (
       typeof d !== "string" ||
@@ -29,8 +26,8 @@ export function validateSchedule(value: unknown): {
     );
   };
   if (!validDate(date)) return error;
-  const endDateValue = Reflect.get(value, "endDate"),
-    returnDateValue = Reflect.get(value, "returnDate");
+  const endDateValue = data.endDate,
+    returnDateValue = data.returnDate;
   const endDate =
     endDateValue === undefined || endDateValue === "" ? date : endDateValue;
   const returnDate =

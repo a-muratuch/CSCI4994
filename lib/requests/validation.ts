@@ -49,7 +49,7 @@ export function validateRequest(
   };
   const errors: RequestErrors = {};
   for (const field of requestFields) {
-    const value = Reflect.get(source, field);
+    const value = (source as Record<string, unknown>)[field];
     if (typeof value !== "string") {
       errors[field] = "Enter valid text.";
       continue;
