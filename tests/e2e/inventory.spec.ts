@@ -156,7 +156,10 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
     page.getByRole("main").getByText(/11 items · 80 cu ft/),
   ).toBeVisible();
   await page.goto(`/admin/requests/${requestId}/estimate`);
-  const miles = page.getByLabel("One-way distance (miles)");
+  // Right after a full page load, React can briefly keep a hidden server copy
+  // of the streamed page outside <main> until it reveals the section, so
+  // text and label lookups stay inside the page content.
+  const miles = page.getByRole("main").getByLabel("One-way distance (miles)");
   await expect(miles).toBeEnabled();
   // Oxford 38655 → Tupelo 38801 is roughly 45–60 road miles.
   const estimated = Number(await miles.inputValue());

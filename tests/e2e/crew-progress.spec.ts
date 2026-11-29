@@ -116,14 +116,22 @@ commit;`);
   await expect(
     page.getByRole("button", { name: "Mark completed", exact: true }),
   ).toBeDisabled();
+  // Right after a full page load, React can briefly keep a hidden server copy
+  // of the streamed page outside <main> until it reveals the section, so
+  // text and label lookups stay inside the page content.
   await expect(
-    page.getByText(/Add at least one delivery photo in Photos below/),
+    page
+      .getByRole("main")
+      .getByText(/Add at least one delivery photo in Photos below/),
   ).toBeVisible();
 
   // Administrator waives the photo with a reason.
   await login(page, "admin");
   await page.goto(`/admin/jobs/${jobId}`);
-  await page.getByLabel("Reason (optional)").fill("Phone camera broken");
+  await page
+    .getByRole("main")
+    .getByLabel("Reason (optional)")
+    .fill("Phone camera broken");
   await page
     .getByRole("button", { name: "Waive delivery photo", exact: true })
     .click();
@@ -135,9 +143,11 @@ commit;`);
   await login(page, "worker");
   await page.goto(`/worker/jobs/${jobId}`);
   await expect(
-    page.getByText(
-      "An administrator waived the delivery photo: Phone camera broken",
-    ),
+    page
+      .getByRole("main")
+      .getByText(
+        "An administrator waived the delivery photo: Phone camera broken",
+      ),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Mark completed", exact: true })
