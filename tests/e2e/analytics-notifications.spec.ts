@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 async function login(page: Page, role: "customer" | "admin" | "worker") {
   await page.goto(role === "customer" ? "/login" : `/${role}/login`);
   await page

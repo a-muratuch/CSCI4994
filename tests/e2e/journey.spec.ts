@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 import { deflateSync } from "node:zlib";
 
 /** A real 1×1 PNG, so the photo upload accepts it. */

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 test("password recovery requires email proof, rejects mismatched confirmation and signs out after change", async ({
   page,
   request,

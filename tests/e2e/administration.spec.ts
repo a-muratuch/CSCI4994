@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 const password = "Local-Test-Only-2026!";
 async function login(
   page: Page,

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 async function login(page: Page, role: "admin" | "customer" | "worker") {
   await page.goto(role === "customer" ? "/login" : `/${role}/login`);
