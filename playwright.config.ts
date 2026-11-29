@@ -9,6 +9,7 @@ export default defineConfig({
     command: "node scripts/e2e-server.mjs",
     url: "http://localhost:3100",
     reuseExistingServer: false,
+    stdout: "pipe",
     // A production build of the isolated copy can take over four minutes.
     timeout: 420000,
   },

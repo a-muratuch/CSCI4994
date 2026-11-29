@@ -17,31 +17,35 @@ if (!key) throw new Error("Local public API key unavailable.");
 // Isolate generated types/cache from an ordinary development server in this repo.
 // Copy source only; never copy .env files, sessions, Git state or generated artifacts.
 const sourceRoot = process.cwd();
-const appRoot = mkdtempSync(join(tmpdir(), "rebel-move-browser-"));
-for (const name of [
-  "app",
-  "components",
-  "lib",
-  "public",
-  // The request proxy (auth redirects, session refresh) must be tested too.
-  "proxy.ts",
-  "package.json",
-  "tsconfig.json",
-  "next.config.ts",
-  "postcss.config.mjs",
-]) {
-  const source = join(sourceRoot, name);
-  if (existsSync(source))
-    cpSync(source, join(appRoot, name), {
-      recursive: true,
-      filter: (path) => !/ 2(?:\.|$)/.test(basename(path)),
-    });
+const onGitHub = process.env.GITHUB_ACTIONS === "true";
+const appRoot = onGitHub
+  ? sourceRoot
+  : mkdtempSync(join(tmpdir(), "rebel-move-browser-"));
+if (!onGitHub) {
+  for (const name of [
+    "app",
+    "components",
+    "lib",
+    "public",
+    "proxy.ts",
+    "package.json",
+    "tsconfig.json",
+    "next.config.ts",
+    "postcss.config.mjs",
+  ]) {
+    const source = join(sourceRoot, name);
+    if (existsSync(source))
+      cpSync(source, join(appRoot, name), {
+        recursive: true,
+        filter: (path) => !/ 2(?:\.|$)/.test(basename(path)),
+      });
+  }
+  symlinkSync(
+    join(sourceRoot, "node_modules"),
+    join(appRoot, "node_modules"),
+    "dir",
+  );
 }
-symlinkSync(
-  join(sourceRoot, "node_modules"),
-  join(appRoot, "node_modules"),
-  "dir",
-);
 const options = {
   cwd: appRoot,
   stdio: "inherit",
@@ -58,7 +62,12 @@ const options = {
   },
 };
 // Test the compiled application, without development-mode refresh/streaming races.
-let child = spawn("npx", ["next", "build", "--webpack"], options);
+const next = join(sourceRoot, "node_modules", "next", "dist", "bin", "next");
+let child = spawn(
+  process.execPath,
+  [next, "build", ...(onGitHub ? [] : ["--webpack"])],
+  options,
+);
 let stopping = false;
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => {
@@ -67,6 +76,6 @@ for (const signal of ["SIGINT", "SIGTERM"])
   });
 child.on("exit", (code) => {
   if (stopping || code !== 0) process.exit(code ?? 1);
-  child = spawn("npx", ["next", "start", "--port", "3100"], options);
+  child = spawn(process.execPath, [next, "start", "--port", "3100"], options);
   child.on("exit", (status) => process.exit(status ?? 1));
 });
