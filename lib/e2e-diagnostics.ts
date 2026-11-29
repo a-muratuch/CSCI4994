@@ -3,6 +3,7 @@
 // content arrives or is client-rendered, and client navigations. The log goes
 // to the console and to a hidden <pre id="__diag"> so Playwright traces keep it.
 export const e2eDiagnosticsScript = `(() => {
+  if (!window.__diagRun) return; // bisect: script present but inert
   const t0 = performance.now(), lines = [];
   const log = (m) => {
     lines.push(Math.round(performance.now() - t0) + "ms " + m);
