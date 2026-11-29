@@ -46,7 +46,8 @@ test("weekly resource calendar, navigation, keyboard, responsive layouts and rol
     .filter({ hasText: jobHref!.split("/").at(-1)!.slice(0, 8) })
     .first();
   await expect(jobLink).toBeVisible();
-  const weekHeading = await page.locator("#calendar-week").innerText();
+  const weekTitle = page.getByRole("main").locator("#calendar-week:visible");
+  const weekHeading = await weekTitle.innerText();
   await page
     .getByRole("navigation", { name: "Calendar lanes" })
     .getByRole("link", { name: "Trucks", exact: true })
@@ -56,7 +57,7 @@ test("weekly resource calendar, navigation, keyboard, responsive layouts and rol
       .getByRole("navigation", { name: "Calendar lanes" })
       .getByRole("link", { name: "Trucks", exact: true }),
   ).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("#calendar-week")).toHaveText(weekHeading);
+  await expect(weekTitle).toHaveText(weekHeading);
   await page.screenshot({
     path: "/tmp/rebel-calendar-desktop.png",
     fullPage: true,
@@ -72,9 +73,9 @@ test("weekly resource calendar, navigation, keyboard, responsive layouts and rol
       .evaluate((el) => getComputedStyle(el).boxShadow),
   ).not.toBe("none");
   await page.getByRole("link", { name: "Next week", exact: true }).click();
-  await expect(page.locator("#calendar-week")).not.toHaveText(weekHeading);
+  await expect(weekTitle).not.toHaveText(weekHeading);
   await page.getByRole("link", { name: "Previous week", exact: true }).click();
-  await expect(page.locator("#calendar-week")).toHaveText(weekHeading);
+  await expect(weekTitle).toHaveText(weekHeading);
   for (const width of [375, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     expect(

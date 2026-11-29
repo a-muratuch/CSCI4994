@@ -179,9 +179,12 @@ commit;`);
 
   // Jobs saved before this rule (or by direct data entry) are flagged, not changed.
   await page.goto(`/admin/jobs/${tightSecond}`);
-  await expect(page.getByText("Tight travel", { exact: true })).toBeVisible();
+  const jobDetails = page.getByRole("main");
   await expect(
-    page.getByText(
+    jobDetails.getByText("Tight travel", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    jobDetails.getByText(
       /Local Truck: Can't reach in time: needs about 2 h 50 min from Memphis 38103/,
     ),
   ).toBeVisible();

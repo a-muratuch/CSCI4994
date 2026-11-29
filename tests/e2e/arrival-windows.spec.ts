@@ -149,7 +149,9 @@ update public.estimates set status='accepted',published_at=now(),decided_at=now(
 commit;`);
   await login(page, "admin");
   await page.goto(`/admin/requests/${requestId}`);
-  await expect(page.getByText("Afternoon (2–4 p.m.)")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByText("Afternoon (2–4 p.m.)", { exact: true }),
+  ).toBeVisible();
   await page.goto(`/admin/estimates/${estimateId}/schedule`);
   await expect(page.getByLabel("Confirmed date")).toHaveValue(date);
   await expect(

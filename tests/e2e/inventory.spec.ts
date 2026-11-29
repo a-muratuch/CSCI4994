@@ -152,7 +152,9 @@ test("customer inventory becomes an administrator estimate suggestion with ZIP m
   // Administrator: inventory on the request and a priced suggestion.
   await login(page, "admin");
   await page.goto(`/admin/requests/${requestId}`);
-  await expect(page.getByText(/11 items · 80 cu ft/)).toBeVisible();
+  await expect(
+    page.getByRole("main").getByText(/11 items · 80 cu ft/),
+  ).toBeVisible();
   await page.goto(`/admin/requests/${requestId}/estimate`);
   const miles = page.getByLabel("One-way distance (miles)");
   await expect(miles).toBeEnabled();

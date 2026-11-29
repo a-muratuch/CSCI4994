@@ -148,8 +148,13 @@ commit;`);
       page.getByRole("button", { name: "Accept estimate", exact: true }),
     ).toBeVisible();
     // Inclusions sit in the collapsed "What's included" disclosure.
-    await page.locator("summary", { hasText: "What's included" }).click();
-    await expect(page.getByText("Piano moving", { exact: true })).toBeVisible();
+    const estimate = page.getByRole("main");
+    await estimate
+      .locator("summary:visible", { hasText: "What's included" })
+      .click();
+    await expect(
+      estimate.getByText("Piano moving", { exact: true }),
+    ).toBeVisible();
   } finally {
     // Restore the shared local standard text for later runs.
     localSql(`update public.pricing_settings s set

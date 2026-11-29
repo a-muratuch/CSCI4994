@@ -111,6 +111,7 @@ export function AccountsList({
         </FilterField>
         <FilterField label="Role">
           <select
+            aria-label="Role"
             className={controlClass}
             value={role}
             onChange={(event) => setRole(event.target.value)}
@@ -124,6 +125,7 @@ export function AccountsList({
         </FilterField>
         <FilterField label="Status">
           <select
+            aria-label="Status"
             className={controlClass}
             value={status}
             onChange={(event) => setStatus(event.target.value)}

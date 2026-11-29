@@ -88,7 +88,7 @@ commit;`);
     page.getByRole("button", { name: "Mark on the way", exact: true }),
   ).toHaveCount(0);
   await expect(
-    page.getByText("On the way · the customer was notified."),
+    page.getByRole("main").getByText("On the way · the customer was notified."),
   ).toBeVisible();
 
   // Customer: notified, and the move page says so.
@@ -98,7 +98,9 @@ commit;`);
     page.getByRole("heading", { name: "Your crew is on the way" }).first(),
   ).toBeVisible();
   await page.goto(`/customer/moves/${requestId}`);
-  await expect(page.getByText("Your crew is on the way.")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByText("Your crew is on the way."),
+  ).toBeVisible();
 
   await login(page, "worker");
   await page.goto(`/worker/jobs/${jobId}`);

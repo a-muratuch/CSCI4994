@@ -85,13 +85,19 @@ export function MessageComposer({
   const router = useRouter();
   const hydrated = useHydrated();
   const [body, setBody] = useState("");
-  const [feedback, setFeedback] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    message: string;
+    failed: boolean;
+  } | null>(null);
+  const failed = feedback?.failed ?? false;
   const [pending, start] = useTransition();
   const request = useRef<{ body: string; id: string } | null>(null);
   const resultRef = useRef<HTMLParagraphElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (feedback?.failed) resultRef.current?.focus();
+  }, [feedback]);
   useEffect(() => {
     if (!pending && restoreFocus.current) {
       restoreFocus.current = false;
@@ -105,9 +111,10 @@ export function MessageComposer({
         event.preventDefault();
         const trimmed = body.trim();
         if (!trimmed || Array.from(trimmed).length > 2000) {
-          setFailed(true);
-          setFeedback("Enter a message of 1–2000 characters.");
-          resultRef.current?.focus();
+          setFeedback({
+            failed: true,
+            message: "Enter a message of 1–2000 characters.",
+          });
           return;
         }
         if (!request.current || request.current.body !== trimmed)
@@ -119,16 +126,13 @@ export function MessageComposer({
             body: current.body,
             requestId: current.id,
           });
-          setFailed(!result.ok);
-          setFeedback(result.message);
+          setFeedback({ failed: !result.ok, message: result.message });
           if (result.ok) {
             restoreFocus.current = true;
             setBody("");
             request.current = null;
             router.refresh();
           }
-          if (!result.ok)
-            requestAnimationFrame(() => resultRef.current?.focus());
         });
       }}
     >
@@ -175,7 +179,7 @@ export function MessageComposer({
         role="status"
         className={`mt-2 rounded-lg text-sm outline-none empty:hidden focus-visible:ring-3 focus-visible:ring-ring [overflow-wrap:anywhere] ${failed ? "text-destructive" : "text-muted-foreground"}`}
       >
-        {feedback}
+        {feedback?.message}
       </p>
     </form>
   );

@@ -129,10 +129,12 @@ update public.estimates set status='accepted',published_at=now(),decided_at=now(
   await login(page, "customer");
   await page.goto(`/customer/moves/${farRequest}`);
   await expect(
-    page.getByText(/^Long-distance move · delivery on /),
+    page.getByRole("main").getByText(/^Long-distance move · delivery on /),
   ).toBeVisible();
   // Customers never see the return day.
-  await expect(page.getByText(/back on|crew and truck back/i)).toHaveCount(0);
+  await expect(
+    page.getByRole("main").getByText(/back on|crew and truck back/i),
+  ).toHaveCount(0);
   await login(page, "admin");
 
   // During the return trip the crew and truck are away for other moves.

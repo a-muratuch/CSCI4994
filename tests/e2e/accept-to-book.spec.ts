@@ -113,7 +113,7 @@ commit;`);
   await login(page, "customer");
   await page.goto(`/customer/estimates/${estimateId}`);
   await expect(
-    page.getByText(/^Proposed: .*arrival 8:00–10:00 AM CT$/),
+    page.getByRole("main").getByText(/^Proposed: .*arrival 8:00–10:00 AM CT$/),
   ).toBeVisible();
   await expect(page.getByText("Local Worker")).toHaveCount(0);
   // With a proposal, the single accept button names the booking date.
@@ -139,7 +139,9 @@ commit;`);
     ).trim(),
   ).toBe("1");
   await page.goto(`/customer/moves/${requestId}`);
-  await expect(page.getByText("Confirmed appointment")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByText("Confirmed appointment"),
+  ).toBeVisible();
 
   // Busy-day hints in the request form (the next 62 days): a status for the
   // chosen date only, never names or other jobs.
