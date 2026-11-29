@@ -13,7 +13,7 @@ export const e2eDiagnosticsScript = `(() => {
   window.__diag = log;
   // React reveals streamed sections in $RV, scheduled by $RC with
   // requestAnimationFrame or a timer; log both and whether frames run.
-  for (const key of ["$RC", "$RV"]) {
+  for (const key of window.__diagWrapReveal ? ["$RC", "$RV"] : []) {
     let value;
     Object.defineProperty(window, key, {
       configurable: true,
@@ -66,7 +66,7 @@ export const e2eDiagnosticsScript = `(() => {
     return t.displayName || t.name || (t.render && (t.render.displayName || t.render.name)) || "anon(tag" + f.tag + ")";
   };
   let commits = 0;
-  window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+  if (window.__diagReactHook) window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
     isDisabled: false, supportsFiber: true, renderers: new Map(),
     inject(renderer) { const id = this.renderers.size + 1; this.renderers.set(id, renderer); log("react " + renderer.version); return id; },
     checkDCE() {}, onScheduleFiberRoot() {}, onCommitFiberUnmount() {}, onPostCommitFiberRoot() {},
