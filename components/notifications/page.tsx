@@ -124,10 +124,9 @@ export function NotificationsPage({
         </Card>
       ) : state.state === "setup" ? (
         <Card className="p-6">
-          <h2 className="font-semibold">Notifications setup pending</h2>
+          <h2 className="font-semibold">Notifications not available yet</h2>
           <p className="text-sm text-muted-foreground">
-            The database update needs owner approval before notifications can be
-            collected.
+            You will see updates here once notifications are turned on.
           </p>
         </Card>
       ) : state.state === "error" ? (

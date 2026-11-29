@@ -34,11 +34,8 @@ export default async function Page({
         />
         {result.state === "setup" ? (
           <Panel>
-            <h2 className="font-semibold">Analytics setup pending</h2>
-            <p>
-              The database update needs owner approval before this page can show
-              saved results.
-            </p>
+            <h2 className="font-semibold">Analytics not available yet</h2>
+            <p>Check back once reporting has been set up.</p>
           </Panel>
         ) : (
           <RecordsUnavailable title="Analytics unavailable" />

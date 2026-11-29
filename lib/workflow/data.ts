@@ -2,7 +2,6 @@ import "server-only";
 import { cache } from "react";
 import { serverSupabase } from "@/lib/supabase/server";
 import { logFailure } from "@/lib/server-log";
-// Hide migration-dependent controls until the owner applies the hosted proposal.
 export const workflowReady = cache(async () => {
   const client = await serverSupabase();
   const { data, error } = await client.rpc("workflow_capabilities");

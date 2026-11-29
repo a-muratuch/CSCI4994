@@ -31,7 +31,7 @@ export async function loadSchedules(
     const result = await client.rpc("get_job_teams", {
       p_job_ids: batch.map((row) => row.id),
     });
-    // Compatibility only while hosted application of the new function awaits approval.
+    // Older databases only have get_job_team, so fall back to one call per job.
     if (result.error?.code === "PGRST202" || result.error?.code === "42883") {
       const legacy = await Promise.all(
         batch.map(async (row) => {

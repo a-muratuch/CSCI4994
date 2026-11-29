@@ -1,4 +1,4 @@
-/** Owner decision (Nov 24, 2026): at most 10 working and driving hours a day. */
+/** Most hours of work and driving a crew does in one day. */
 export const dailyHours = 10;
 /** Later days start at this time; no day runs past dayEnd. */
 export const dayStart = "08:00";

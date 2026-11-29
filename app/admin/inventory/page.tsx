@@ -30,10 +30,7 @@ export default async function Page() {
       <>
         {heading}
         <Panel>
-          <p>
-            Inventory estimates are not enabled yet. They become available after
-            the Phase 7A database migration is applied.
-          </p>
+          <p>Inventory estimates are not available yet.</p>
         </Panel>
       </>
     );
