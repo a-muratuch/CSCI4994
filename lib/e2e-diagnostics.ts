@@ -28,11 +28,10 @@ export const e2eDiagnosticsScript = `(() => {
   }
   log("visibility " + document.visibilityState);
   document.addEventListener("visibilitychange", () => log("visibility " + document.visibilityState));
-  let frames = 0, reports = 0;
-  const tick = () => { if (++frames === 1) log("first animation frame"); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
+  // Passive only: requesting animation frames here made CI pass, so do not.
+  let reports = 0;
   const report = setInterval(() => {
-    log("frames=" + frames + " visibility=" + document.visibilityState + " S0=" + !!document.getElementById("S:0"));
+    log("visibility=" + document.visibilityState + " S0=" + !!document.getElementById("S:0") + " RB=" + (window.$RB ? window.$RB.length : "-") + " RT=" + typeof window.$RT);
     if (++reports >= 8) clearInterval(report);
   }, 2500);
   const label = (n) => n.nodeType === 8 ? "<!--" + n.data + "-->" : n.nodeName + (n.id ? "#" + n.id : "");
